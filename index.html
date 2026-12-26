@@ -109,6 +109,16 @@ dt{font-size:15px}dd{margin:0;font:800 clamp(25px,2.7vw,46px)/1 Anybody,sans-ser
 .big button{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:0;background:#fff;color:#101010;font:650 16px "Hanken Grotesk",sans-serif;cursor:pointer}
 .big figure{overflow:auto;display:grid;min-height:0;padding:0 16px 16px}.big img{margin:auto;width:auto;max-width:100%;max-height:100%;cursor:zoom-in}
 .big.full img{max-width:none;max-height:none;width:max(1500px,150vw);cursor:zoom-out}
+.bleed .zoom{position:absolute;inset:0;height:100%}.vid .zoom{position:relative;right:auto;bottom:auto;min-width:0;min-height:0;background:none}
+@media(min-width:821px){.wide .zoom span{right:44px}}
+.zoom:focus-visible{outline-offset:-5px}
+/* On phones and small tablets every photo keeps its own shape, so nothing is cropped. */
+@media(max-width:820px){
+ #handheld-more .bleed{height:auto;margin-top:0!important}#handheld-more .bleed .zoom,#handheld-more .fill{position:static;height:auto}
+ #ramp-more .wide img{height:auto}
+ #arm-more .steps{grid-template-columns:1fr}#arm-more .steps img{aspect-ratio:auto}
+ #arm-more .main img{aspect-ratio:1.6}
+}
 /* Each main project opens with a full-screen scene that stays put while you scroll through it. */
 .run{background:var(--c);color:var(--t);height:125vh;height:125svh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:var(--c);padding:clamp(28px,4vw,64px) var(--gut);display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px)}
@@ -158,8 +168,8 @@ dt{font-size:15px}dd{margin:0;font:800 clamp(25px,2.7vw,46px)/1 Anybody,sans-ser
 
 <div class="run " id="fusion" style="--c:var(--green);--t:#fff"><div class="stage">
   <h2><span class="det" data-l="camera">Camera</span> and <span class="det d2" data-l="ultrasonic">ultrasonic</span> sensor fusion for depth estimation</h2>
-  <div class="pair"><figure class="main"><div class="vid"><video src="media/fusion.mp4" poster="media/fusion.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Live tracking output: a box follows Robbie with the AI distance, ultrasonic distance and difference printed above it"></video></div>
-  <figcaption>The box turns red when the camera’s estimate and the ultrasonic reading drift apart. The on-screen label “Radar” is the ultrasonic reading.</figcaption></figure><figure><img src="media/fusion-objects.jpg" width="960" height="540" loading="lazy" alt="YOLO labelling a person, plants and a bottle, each with a raw depth value">
+  <div class="pair"><figure class="main"><button type="button" class="zoom" data-full="media/fusion.jpg"><img src="media/fusion.jpg" width="1280" height="681" alt="Tracking output: a green box around Robbie with an AI distance of 67.7 cm and an ultrasonic distance of 68.6 cm"><span>Enlarge</span></button>
+  <figcaption>The camera estimates 67.7 cm and the ultrasonic sensor, labelled “Radar” on screen, reads 68.6 cm. The box is green when they agree and turns red when they drift apart.</figcaption></figure><figure><button type="button" class="zoom" data-full="media/fusion-objects.jpg"><img src="media/fusion-objects.jpg" width="960" height="540" loading="lazy" alt="YOLO labelling a person, plants and a bottle, each with a raw depth value"><span>Enlarge</span></button>
     <figcaption>Raw depth values, before calibration.</figcaption></figure></div>
 </div></div>
 <section class="p more" id="fusion-more" style="--c:var(--green);--t:#fff">
@@ -175,7 +185,7 @@ dt{font-size:15px}dd{margin:0;font:800 clamp(25px,2.7vw,46px)/1 Anybody,sans-ser
   <div class="board" aria-hidden="true"><canvas></canvas></div><p class="note">Interactive demo: move your cursor to simulate a tracked target.</p>
 </div></div>
 <section class="p more" id="handheld-more" style="--c:var(--yellow);--t:#101010">
-  <div class="bleed"><img class="fill" src="media/handheld.jpg" loading="lazy" alt="Hand holding a breadboard with an ESP32, an mmWave sensor and a TFT screen showing a radar grid"></div>
+  <div class="bleed"><button type="button" class="zoom" data-full="media/handheld.jpg"><img class="fill" src="media/handheld.jpg" loading="lazy" alt="Hand holding a breadboard with an ESP32, an mmWave sensor and a TFT screen showing a radar grid"><span>Enlarge</span></button></div>
   <div class="txt">
     <p>An LD2450 mmWave sensor, an ESP32 and a 2.8-inch ILI9341 screen on a single breadboard. It reads the sensor’s UART stream and draws a live radar map as things move in front of it.</p>
     <dl class="facts"><div><dt>Goal</dt><dd>A radar display that works without a PC</dd></div><div><dt>My part</dt><dd>Hardware build, wiring and integration</dd></div><div><dt>Result</dt><dd>Tracks people up to 6 m away, with position and speed live on its own screen</dd></div></dl>
@@ -189,13 +199,13 @@ dt{font-size:15px}dd{margin:0;font:800 clamp(25px,2.7vw,46px)/1 Anybody,sans-ser
   <svg class="fillsvg" aria-hidden="true"></svg>
 </div></div>
 <section class="p more" id="ramp-more" style="--c:var(--orange);--t:#101010">
-  <figure class="wide"><img src="media/car.jpg" width="2000" height="1141" loading="lazy" alt="Small metal gravity car with machined wheels on a cutting mat"></figure>
+  <figure class="wide"><button type="button" class="zoom" data-full="media/car.jpg"><img src="media/car.jpg" width="2000" height="1141" loading="lazy" alt="Small metal gravity car with machined wheels on a cutting mat"><span>Enlarge</span></button></figure>
   <div class="txt">
     <p>We designed and built a small car for group coursework. An STM32 releases it from the top of a ramp with an electromagnet and times the run, and we compared that with timing by hand to see how much accuracy the electronics gained.</p>
     <dl class="facts"><div><dt>Goal</dt><dd>Take human reaction time out of a timing experiment</dd></div><div><dt>My part</dt><dd>I designed the timing sensor: an ultrasonic gate, set off by a 3D-printed flag on the car</dd></div><div><dt>Result</dt><dd>Automatic timing of runs of about 2.2 seconds, compared with timing by hand</dd></div></dl>
     <p class="with">STM32, ultrasonic sensing, 3D printing, team project. 2025.</p>
   </div>
-  <figure class="rig"><img src="media/rig.jpg" width="1170" height="800" loading="lazy" alt="The car held at the top of the wooden ramp by the electromagnet"><figcaption>Held at the top of the ramp by the electromagnet.</figcaption></figure>
+  <figure class="rig"><button type="button" class="zoom" data-full="media/rig.jpg"><img src="media/rig.jpg" width="1170" height="800" loading="lazy" alt="The car held at the top of the wooden ramp by the electromagnet"><span>Enlarge</span></button><figcaption>Held at the top of the ramp by the electromagnet.</figcaption></figure>
 </section>
 
 
@@ -205,10 +215,10 @@ dt{font-size:15px}dd{margin:0;font:800 clamp(25px,2.7vw,46px)/1 Anybody,sans-ser
 .rest h2{font-size:clamp(34px,5vw,80px);padding:0 var(--gut);margin-bottom:clamp(24px,3vw,48px)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tiles article{background:var(--c);color:var(--t);display:flex;flex-direction:column;gap:14px;padding-bottom:36px}
-.tiles .vid{margin-bottom:8px}.tiles .vid>img,.tiles video{aspect-ratio:1/1;object-fit:cover}
+.tiles .vid{margin-bottom:8px}.tiles .vid img,.tiles video{aspect-ratio:1/1;object-fit:cover}
 .tiles h3{font-weight:850;font-stretch:104%;font-size:clamp(22px,1.9vw,32px);line-height:1.05}
 .tiles h3,.tiles p{padding:0 clamp(18px,1.6vw,28px)}.tiles p{font-size:17px}.tiles .with{font-weight:650;margin-top:auto}
-@media(max-width:1100px){.tiles{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tiles{grid-template-columns:1fr}.tiles .vid>img,.tiles video{aspect-ratio:4/3}}
+@media(max-width:1100px){.tiles{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tiles{grid-template-columns:1fr}.tiles .vid img,.tiles video{aspect-ratio:auto}}
 </style>
 <section class="rest" id="more">
   <h2>More projects</h2>
@@ -226,13 +236,13 @@ dt{font-size:15px}dd{margin:0;font:800 clamp(25px,2.7vw,46px)/1 Anybody,sans-ser
     <p class="with">C++, Python, signal processing. 2026.</p>
   </article>
   <article id="clock" style="--c:var(--red);--t:#fff">
-    <div class="vid"><img src="media/clock.jpg" width="1800" height="1444" loading="lazy" style="object-position:88% 50%" alt="Breadboard alarm clock with coloured wires, two buttons and a blue LCD showing the time"></div>
+    <div class="vid"><button type="button" class="zoom" data-full="media/clock.jpg"><img src="media/clock.jpg" width="1800" height="1444" loading="lazy" style="object-position:88% 50%" alt="Breadboard alarm clock with coloured wires, two buttons and a blue LCD showing the time"><span>Enlarge</span></button></div>
     <h3>Digital alarm clock</h3>
     <p>A microcontroller runs the screen, buttons and buzzer, with several time modes and its own alarm sounds.</p>
     <p class="with">Embedded systems, displays. 2026.</p>
   </article>
   <article id="workstation" style="--c:var(--black);--t:#fff">
-    <div class="vid"><img src="media/pc.jpg" width="1300" height="1318" loading="lazy" alt="Side view of the PC showing the CPU cooler and graphics card"></div>
+    <div class="vid"><button type="button" class="zoom" data-full="media/pc.jpg"><img src="media/pc.jpg" width="1300" height="1318" loading="lazy" alt="Side view of the PC showing the CPU cooler and graphics card"><span>Enlarge</span></button></div>
     <h3>Compute workstation</h3>
     <p>A PC I built and benchmarked for CAD and local AI: Ryzen 9 5950X, RTX 3090 and 128 GB of memory.</p>
     <p class="with">Hardware assembly. 2025.</p>
@@ -453,7 +463,7 @@ $('#handheld .stage').addEventListener('pointerleave',()=>{aim=null;ask()});
 
 /* Enlarge an image. Click the big image to go closer, then scroll around it. */
 const big=$('.big'),pic=$('img',big);
-document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{const im=$('img',b);pic.src=b.dataset.full;pic.alt=im.alt;$('p',big).textContent=b.parentElement.querySelector('figcaption').textContent;big.classList.remove('full');big.showModal()}));
+document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{const im=$('img',b);pic.src=b.dataset.full;pic.alt=im.alt;$('p',big).textContent=(b.closest('figure')?.querySelector('figcaption')||im).textContent||im.alt;big.classList.remove('full');big.showModal()}));
 pic.addEventListener('click',e=>{const x=e.offsetX/pic.clientWidth,y=e.offsetY/pic.clientHeight,f=pic.parentElement;if(big.classList.toggle('full')){f.scrollLeft=x*pic.clientWidth-f.clientWidth/2;f.scrollTop=y*pic.clientHeight-f.clientHeight/2}});
 $('button',big).addEventListener('click',()=>big.close());
 
