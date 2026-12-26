@@ -1,675 +1,465 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Engineering portfolio of Robbie Thomson. Electrical and Mechanical Engineering student at the University of Edinburgh.">
-<title>Robbie Thomson — Engineering Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robbie Thomson portfolio</title>
+<meta name="description" content="Robbie Thomson, Electrical and Mechanical Engineering student at the University of Edinburgh. Radar, embedded, mechanical design and hardware projects.">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
-
-  :root{
-    /* Light, blueprint / graph-paper theme */
-    --bg: #EDF1F7;
-    --grid-line: #CBD6E8;
-    --sheet: #FFFFFF;
-    --border: #D7DFEC;
-    --ink: #131A26;
-    --muted: #5B677E;
-    --accent: #2F6FED;
-    --accent-hover: #1D4ED8;
-    --ok: #1FA35A;
-    --wip: #B9790A;
-    --planned: #8891A3;
-    --radius: 6px;
-  }
-
-  *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-
-  body{
-    margin:0;
-    background-color:var(--bg);
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 40px 40px;
-    background-position: center top;
-    color:var(--ink);
-    font-family:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color:var(--accent); text-decoration: none; transition: color 0.15s ease, border-color 0.15s ease; }
-
-  a:focus-visible, button:focus-visible{
-    outline:2px solid var(--accent);
-    outline-offset:2px;
-    border-radius: 2px;
-  }
-
-  .mono{ font-family:'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; }
-
-  /* ---------- header ---------- */
-  header{
-    max-width:1040px;
-    margin:0 auto;
-    padding:88px 24px 48px;
-  }
-
-  .availability-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(31, 163, 90, 0.08);
-    border: 1px solid rgba(31, 163, 90, 0.35);
-    color: #177A44;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: .02em;
-    margin-bottom: 24px;
-  }
-  .status-dot-static {
-    width: 6px; height: 6px;
-    background: var(--ok);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  h1{
-    font-size:clamp(36px, 6vw, 52px);
-    margin:0 0 24px;
-    letter-spacing:-0.02em;
-    line-height:1.1;
-    color: #05070C;
-    font-weight: 600;
-  }
-  .links{
-    display:flex;
-    flex-wrap:wrap;
-    align-items: center;
-    gap: 20px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:14px;
-  }
-  .links a:not(.btn-resume) {
-    color:var(--muted);
-    transition: color 0.2s ease;
-  }
-  .links a:not(.btn-resume):hover{ color:var(--ink); }
-
-  .btn-resume {
-    background: var(--ink);
-    color: #FFFFFF !important;
-    font-weight: 600;
-    padding: 8px 20px;
-    border-radius: var(--radius);
-    transition: background 0.15s ease, transform 0.15s ease;
-  }
-  .btn-resume:hover {
-    background: var(--accent);
-    transform: translateY(-1px);
-  }
-
-  /* ---------- section layout ---------- */
-  .section-label{
-    max-width:1040px;
-    margin:0 auto;
-    padding:0 24px;
-    display:flex;
-    align-items:center;
-    gap:16px;
-    margin-bottom:32px;
-    margin-top: 56px;
-  }
-  .section-label .mono{
-    font-size:12px;
-    letter-spacing:.12em;
-    color:var(--accent);
-    text-transform:uppercase;
-    font-weight: 500;
-  }
-  .section-label .rule{
-    flex:1;
-    height:1px;
-    background:var(--border);
-  }
-
-  /* ---------- skills ---------- */
-  .skills-matrix {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 24px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 32px;
-  }
-  .skill-category h3 {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
-    margin-bottom: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .skill-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .skill-list li {
-    font-size: 14.5px;
-    color: var(--ink);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .skill-list li::before {
-    content: "■";
-    color: var(--border);
-    font-size: 8px;
-  }
-
-  /* ---------- project grid ---------- */
-  .grid{
-    max-width:1040px;
-    margin:0 auto;
-    padding:0 24px;
-    display:grid;
-    grid-template-columns:repeat(2, 1fr);
-    gap:24px;
-  }
-  @media (max-width: 760px){
-    .grid{ grid-template-columns:1fr; }
-  }
-
-  /* ---------- project card ---------- */
-  .sheet{
-    position:relative;
-    background:var(--sheet);
-    border:1px solid var(--border);
-    border-radius: var(--radius);
-    padding:28px 24px 24px;
-    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-  }
-  .sheet:hover{
-    transform:translateY(-2px);
-    border-color: #9FB0CC;
-    box-shadow: 0 8px 24px rgba(19,26,38,0.10);
-  }
-  @media (prefers-reduced-motion: reduce){
-    .sheet{ transition:none; }
-    .sheet:hover{ transform:none; }
-  }
-
-  .sheet-head{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:16px;
-  }
-  .sheet-id{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--muted);
-    letter-spacing:.05em;
-  }
-  .status{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    color:var(--muted);
-  }
-  .status .dot{
-    width:6px; height:6px;
-    border-radius:50%;
-    display:inline-block;
-  }
-  .dot.ok{ background:var(--ok); }
-  .dot.wip{ background:var(--wip); }
-  .dot.planned{ background:var(--planned); }
-
-  h2{
-    font-size:20px;
-    margin:0 0 10px;
-    letter-spacing:-0.01em;
-    color: #05070C;
-    font-weight: 500;
-  }
-  .desc{
-    color:var(--muted);
-    font-size:14.5px;
-    margin:0 0 20px;
-  }
-
-  .media-bay{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    margin-bottom:20px;
-  }
-  .media-slot{
-    aspect-ratio:4/3;
-    background: #EEF2F9;
-    border:1px solid var(--border);
-    border-radius: 4px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-  }
-  .media-slot img, .media-slot video{
-    width:100%; height:100%;
-    object-fit:cover;
-    display:block;
-  }
-  .media-slot .placeholder-label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    color:var(--muted);
-    text-align:center;
-    padding:8px;
-  }
-
-  .tags{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    margin-bottom:0;
-  }
-  .tag{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    color:var(--ink);
-    background: #EEF2F9;
-    border:1px solid transparent;
-    padding:4px 10px;
-    border-radius: 12px;
-    transition: background 0.2s ease;
-  }
-  .sheet:hover .tag {
-    background: #E2E8F5;
-  }
-
-  /* ---------- card footer: year only now, no source link ---------- */
-  .sheet-foot{
-    display:flex;
-    align-items:center;
-    justify-content:flex-end;
-    padding-top:16px;
-    margin-top:16px;
-    border-top:1px solid var(--border);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
-  }
-
-  /* ---------- timeline (bottom) ---------- */
-  .timeline {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-  .timeline-item {
-    position: relative;
-    padding-left: 28px;
-    margin-bottom: 40px;
-    border-left: 1px solid var(--border);
-  }
-  .timeline-item::before {
-    content: "";
-    position: absolute;
-    left: -4.5px;
-    top: 6px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--muted);
-  }
-  .time-date {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 6px;
-    letter-spacing: 0.05em;
-  }
-  .timeline-item h3 {
-    margin: 0 0 4px;
-    font-size: 18px;
-    color: var(--ink);
-    font-weight: 500;
-  }
-  .timeline-item h4 {
-    margin: 0 0 12px;
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 400;
-  }
-  .timeline-item p {
-    margin: 0;
-    font-size: 14.5px;
-    color: var(--muted);
-    max-width: 700px;
-  }
-
-  footer{
-    text-align: left;
-    max-width: 1040px;
-    margin: 60px auto 0;
-    padding: 30px 24px 60px;
-    border-top: 1px solid var(--border);
-    color:var(--muted);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-  }
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* One colour per jumper wire. Each project's band uses its wire colour. */
+:root{color-scheme:light;--board:#f4f4f4;--ink:#101010;
+--green:#0a6b43;--purple:#5a2a9c;--yellow:#ffca1a;--blue:#1c45d6;--orange:#ff6b14;--white:#fff;--red:#cf1c28;--black:#101010;
+--gut:max(4vw,18px);--gap:clamp(20px,3vw,48px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--board);color:var(--ink);font:400 clamp(17px,1.25vw,20px)/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anybody,Impact,sans-serif;margin:0;text-wrap:balance}
+h2{font-weight:850;font-stretch:112%;font-size:clamp(34px,5.4vw,88px);line-height:.98;letter-spacing:-.02em}
+p{margin:0;max-width:34em}
+img,video{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+figure{margin:0}figcaption{font-size:15px;line-height:1.4;margin-top:10px;max-width:44em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="availability-badge">
-    <span class="status-dot-static"></span> Available for Summer 2027 Internships
+<style>
+.hero{position:relative;padding:22px var(--gut) clamp(36px,5vw,72px)}
+.top{display:flex;justify-content:space-between;gap:16px 40px;align-items:start}
+.top p{max-width:31em;font-weight:500}
+.top nav{flex:none;display:flex;gap:4px 24px;font-weight:600}
+.top nav a{padding:0 0 10px}
+h1{font-weight:900;line-height:.76;letter-spacing:-.035em;margin-top:clamp(34px,4.2vw,72px);white-space:nowrap}
+h1 span{display:block}
+h1 .r{font-size:16.2vw;font-stretch:145%}
+h1 .t{font-size:16.2vw;font-stretch:107%;margin-top:.12em}
+h1 i{font-style:normal;position:relative}h1 .o{color:transparent}
+h1 svg{position:absolute;fill:var(--ink);overflow:visible}
+h1 .gear{width:.9em;left:.066em;bottom:.084em}h1 .bearing{width:.4em;left:.335em;bottom:.334em}h1 .bolt{width:.25em;left:.087em;bottom:.86em}
+.turn{transform-origin:50% 50%;transform:rotate(calc(var(--turn,0)*1deg))}g.turn{transform-origin:0 0}
+h1 b{display:inline-block;width:0;height:0}
+.pins{list-style:none;margin:clamp(130px,10.5vw,200px) 0 0 47%;padding:0;position:relative;z-index:2}
+.pins a{display:flex;align-items:center;min-height:clamp(46px,3.9vw,62px);padding-left:26px;font:750 clamp(18px,2.05vw,34px)/1.05 Anybody,sans-serif;font-stretch:104%;letter-spacing:-.01em;text-decoration:none}
+.pins a:hover,.pins a:focus-visible{text-decoration:underline}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:1}
+@media(max-width:640px){h1 .r,h1 .t{font-size:15.7vw!important}.top{flex-direction:column}.top nav{order:-1}.pins{margin-left:27%;margin-top:150px}.pins a{padding-left:20px}}
+</style>
+<header class="hero" id="top">
+  <div class="top">
+    <p>Third-year Electrical and Mechanical Engineering student at the University of Edinburgh. I work on both sides of the degree, from radar and embedded electronics to suspension parts, and I’m looking for a summer 2027 internship.</p>
+    <nav aria-label="Links">
+      <a href="mailto:robbe.thomson@gmail.com">Email</a>
+      <a href="https://github.com/robbie1172">GitHub</a>
+      <a href="https://www.linkedin.com/in/robert-thomson-20521623a">LinkedIn</a>
+    </nav>
   </div>
-  <h1>Robbie Thomson</h1>
-  <div class="links">
-    <a href="resume.pdf" class="btn-resume" target="_blank" rel="noopener">View Resume</a>
-    <a href="https://github.com/robbie1172" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/robert-thomson-20521623a" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:robbe.thomson@gmail.com">Email</a>
-  </div>
+  <h1 aria-label="Robbie Thomson"><span class="r" aria-hidden="true"><i>R</i><i class="o">o<svg class="gear turn" viewBox="-50 -50 100 100"><path fill-rule="evenodd" d="M40.06 -5.98L49.82 -4.26L49.82 4.26L40.06 5.98L38.68 12.00L46.73 17.78L43.04 25.45L33.50 22.76L29.65 27.59L34.39 36.29L27.73 41.60L20.30 35.04L14.74 37.72L15.24 47.62L6.93 49.52L3.09 40.38L-3.09 40.38L-6.93 49.52L-15.24 47.62L-14.74 37.72L-20.30 35.04L-27.73 41.60L-34.39 36.29L-29.65 27.59L-33.50 22.76L-43.04 25.45L-46.73 17.78L-38.68 12.00L-40.06 5.98L-49.82 4.26L-49.82 -4.26L-40.06 -5.98L-38.68 -12.00L-46.73 -17.78L-43.04 -25.45L-33.50 -22.76L-29.65 -27.59L-34.39 -36.29L-27.73 -41.60L-20.30 -35.04L-14.74 -37.72L-15.24 -47.62L-6.93 -49.52L-3.09 -40.38L3.09 -40.38L6.93 -49.52L15.24 -47.62L14.74 -37.72L20.30 -35.04L27.73 -41.60L34.39 -36.29L29.65 -27.59L33.50 -22.76L43.04 -25.45L46.73 -17.78L38.68 -12.00ZM19.5 0A19.5 19.5 0 1 0 -19.5 0A19.5 19.5 0 1 0 19.5 0Z"/><path d="M-4 -22h8v7h-8z" fill="var(--board)"/></svg></i><i>b<svg class="bearing" viewBox="-50 -50 100 100"><circle r="49" fill="var(--board)"/><g class="turn"><circle cx="32.00" cy="0.00" r="8.6"/><circle cx="24.51" cy="20.57" r="8.6"/><circle cx="5.56" cy="31.51" r="8.6"/><circle cx="-16.00" cy="27.71" r="8.6"/><circle cx="-30.07" cy="10.94" r="8.6"/><circle cx="-30.07" cy="-10.94" r="8.6"/><circle cx="-16.00" cy="-27.71" r="8.6"/><circle cx="5.56" cy="-31.51" r="8.6"/><circle cx="24.51" cy="-20.57" r="8.6"/></g><circle r="19"/><circle r="11" fill="var(--board)"/></svg></i><i>b<svg class="bearing" viewBox="-50 -50 100 100"><circle r="49" fill="var(--board)"/><g class="turn"><circle cx="32.00" cy="0.00" r="8.6"/><circle cx="24.51" cy="20.57" r="8.6"/><circle cx="5.56" cy="31.51" r="8.6"/><circle cx="-16.00" cy="27.71" r="8.6"/><circle cx="-30.07" cy="10.94" r="8.6"/><circle cx="-30.07" cy="-10.94" r="8.6"/><circle cx="-16.00" cy="-27.71" r="8.6"/><circle cx="5.56" cy="-31.51" r="8.6"/><circle cx="24.51" cy="-20.57" r="8.6"/></g><circle r="19"/><circle r="11" fill="var(--board)"/></svg></i><i>ı<svg class="bolt turn" viewBox="-50 -50 100 100"><polygon points="50.0,0.0 25.0,43.3 -25.0,43.3 -50.0,0.0 -25.0,-43.3 25.0,-43.3"/><circle r="34" fill="none" stroke="var(--board)" stroke-width="3"/><polygon points="21.0,0.0 10.5,18.2 -10.5,18.2 -21.0,0.0 -10.5,-18.2 10.5,-18.2" fill="var(--board)"/></svg></i>e<b></b></span><span class="t" aria-hidden="true"><i>T</i><i>h</i><i>o</i><i>m</i><i>s</i><i>o</i><i>n</i><b></b></span></h1>
+  <nav aria-label="Projects"><ol class="pins">
+    <li><a href="#arm">Race car suspension arm</a></li>
+    <li><a href="#fusion">Camera and ultrasonic fusion</a></li>
+    <li><a href="#handheld">Hand-held mmWave tracker</a></li>
+    <li><a href="#ramp">Electromagnet ramp timer</a></li>
+    <li><a href="#ultrasonic">Ultrasonic scanner</a></li>
+    <li><a href="#controller">Minecraft controller</a></li>
+    <li><a href="#clock">Digital alarm clock</a></li>
+    <li><a href="#workstation">Compute workstation</a></li>
+  </ol></nav>
+  <svg class="wires" id="heroWires" aria-hidden="true"></svg>
 </header>
 
-<div class="section-label">
-  <span class="mono">Skills</span>
-  <span class="rule"></span>
-</div>
+<style>
+.p{background:var(--c);color:var(--t);padding:clamp(48px,6.5vw,112px) var(--gut);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start;position:relative}
+.txt{display:grid;gap:clamp(18px,2vw,30px)}
+.txt .with{font-weight:650}
+.vid{position:relative}
+.vid button{position:absolute;right:0;bottom:0;min-width:76px;min-height:44px;border:0;border-radius:0;background:var(--c);color:var(--t);font:650 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.vid button:focus-visible{outline-offset:-6px}
+.fill{object-fit:cover;height:100%;position:absolute;inset:0}
+.bleed{align-self:stretch;position:relative;margin-block:calc(-1*clamp(48px,6.5vw,112px));min-height:min(100vh,860px)}
 
-<div class="skills-matrix">
-  <div class="skill-category">
-    <h3>Programming &amp; Firmware</h3>
-    <ul class="skill-list">
-      <li>Python</li>
-      <li>MicroPython</li>
-    </ul>
+
+#fusion-more .txt{grid-column:1/8}#fusion-more .facts{grid-column:8/-1}
+#arm-more .main{grid-column:1/9}#arm-more .main img{aspect-ratio:2/1;object-fit:cover;object-position:0 50%}#arm-more .txt{grid-column:9/-1}
+#arm-more .steps{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+#arm-more .steps img{aspect-ratio:3/2;object-fit:cover;background:#fff}#arm-more .calc img{object-fit:contain}
+@media(max-width:1000px){#arm-more .steps{grid-template-columns:1fr 1fr}}@media(max-width:480px){#arm-more .steps{grid-template-columns:1fr}}
+#handheld-more .bleed{grid-column:1/7;margin-left:calc(-1*var(--gut))}#handheld-more .txt{grid-column:7/-1;align-self:center}
+#ramp-more{padding-top:0}#ramp-more .wide{grid-column:1/-1;margin-inline:calc(-1*var(--gut))}
+#ramp-more .wide img{height:min(78vh,52vw);object-fit:cover;object-position:50% 62%}
+#ramp-more .txt{grid-column:1/8}#ramp-more .rig{grid-column:8/-1}
+dl{margin:0;display:grid;gap:clamp(12px,1.4vw,22px)}dl div{display:grid}
+dt{font-size:15px}dd{margin:0;font:800 clamp(25px,2.7vw,46px)/1 Anybody,sans-serif;font-stretch:108%;letter-spacing:-.015em}
+@media(max-width:820px){
+ .p>*{grid-column:1/-1!important}
+ .bleed{margin:calc(-1*clamp(48px,6.5vw,112px)) calc(-1*var(--gut)) 0!important;min-height:0;height:112vw}
+ #ramp-more .wide img{height:66vw}
+}
+
+.facts{gap:0}.facts div{grid-template-columns:5.2em 1fr;gap:16px;padding:12px 0;border-top:2px solid currentColor}.facts dt{font-size:inherit;font-weight:700}.facts dd{font:inherit;letter-spacing:0;line-height:1.4}
+.zoom{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom span{position:absolute;right:0;bottom:0;background:var(--c);color:var(--t);font:650 14px/1 "Hanken Grotesk",sans-serif;padding:9px 12px}
+.big{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#101010;color:#fff}
+.big::backdrop{background:#101010}.big[open]{display:grid;grid-template-rows:auto 1fr}
+.big div{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 16px}.big p{font-size:15px;line-height:1.35;max-width:60em}
+.big button{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:0;background:#fff;color:#101010;font:650 16px "Hanken Grotesk",sans-serif;cursor:pointer}
+.big figure{overflow:auto;display:grid;min-height:0;padding:0 16px 16px}.big img{margin:auto;width:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+.big.full img{max-width:none;max-height:none;width:max(1500px,150vw);cursor:zoom-out}
+/* Each main project opens with a full-screen scene that stays put while you scroll through it. */
+.run{background:var(--c);color:var(--t);height:125vh;height:125svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:var(--c);padding:clamp(28px,4vw,64px) var(--gut);display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px)}
+.stage h2{position:relative;z-index:2;max-width:13em;font-size:clamp(36px,min(6.6vw,11.5vh),112px)}
+.stage .note{position:absolute;left:var(--gut);bottom:22px;z-index:2;font-size:15px;line-height:1.4;max-width:22em}
+.fillsvg{position:absolute;inset:0;width:100%;height:100%}
+.more{padding-top:clamp(28px,3vw,56px)}
+.more .txt>p:first-of-type{font-size:clamp(19px,1.75vw,28px);line-height:1.42}#arm-more .txt>p:first-of-type{font-size:clamp(18px,1.35vw,21px)}#ramp-more{padding-top:0}#handheld-more .bleed{margin-top:0}
+#fusion{height:auto}#fusion .stage{position:relative;height:auto;padding-bottom:clamp(16px,2vw,32px)}#fusion h2{max-width:none;font-size:clamp(36px,min(4.7vw,9.5vh),84px);line-height:1.16}.pair{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(0,1fr);gap:var(--gap);align-items:end}#fusion-more{padding-top:12px}@media(max-width:820px){.pair{grid-template-columns:1fr}}
+.det{position:relative;white-space:nowrap}
+.det::after{content:"";position:absolute;inset:calc(.04em - var(--gap,0em)) calc(-.09em - var(--gap,0em));opacity:var(--see,1);border:clamp(3px,.35vw,5px) solid var(--box,#ff4a3d)}
+.det::before{content:attr(data-l);position:absolute;z-index:1;font-size:inherit;left:calc(-.09em - var(--gap,0em));top:calc(.04em - var(--gap,0em));opacity:var(--see,1);font:700 15px/1.25 "Hanken Grotesk",sans-serif;letter-spacing:0;background:var(--box,#ff4a3d);color:#04140b;padding:0 .4em;transform:translateY(-100%)}
+#fusion .stage{padding-top:clamp(44px,5vw,76px)}
+.board{position:absolute;right:var(--gut);bottom:clamp(70px,9vh,110px);--b:min(50vw,96vh);width:var(--b);aspect-ratio:1.5;background:radial-gradient(circle at 3% 5%,var(--c) 1.1%,#fff 1.15% 1.9%,#0000 2%),radial-gradient(circle at 97% 5%,var(--c) 1.1%,#fff 1.15% 1.9%,#0000 2%),radial-gradient(circle at 3% 95%,var(--c) 1.1%,#fff 1.15% 1.9%,#0000 2%),radial-gradient(circle at 97% 95%,var(--c) 1.1%,#fff 1.15% 1.9%,#0000 2%),#c5161f;padding:calc(var(--b)*.03) calc(var(--b)*.07) calc(var(--b)*.03) calc(var(--b)*.1)}
+.board::before{content:"";position:absolute;left:3%;top:14%;bottom:14%;width:3.4%;background:repeating-linear-gradient(#e9c35a 0 3.6%,#101010 3.6% 7.14%)}
+.board canvas{width:100%;height:100%;display:block;background:#23282c;touch-action:pan-y}
+#handheld h2{max-width:6.4em}
+.rail{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:9;background:#101010;padding:6px;display:grid;gap:4px;visibility:hidden}.rail.on{visibility:visible}
+.rail a{display:block;width:24px;height:24px;border:7px solid #101010;background:var(--w);position:relative}.rail a[aria-current]{border-width:1px}
+.rail span{position:absolute;right:34px;top:50%;transform:translateY(-50%);background:#101010;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;padding:5px 12px;display:none}.rail a:hover span,.rail a:focus-visible span{display:block}
+@media(max-width:820px){.rail{display:none}.run{height:120vh;height:120svh}#handheld h2{max-width:none}.board{--b:calc(100vw - 2*var(--gut));bottom:max(96px,16vh)}.stage .note{max-width:none;right:var(--gut)}}
+@media(prefers-reduced-motion:reduce){.run{height:100vh;height:100svh}}
+</style>
+<main>
+
+<div class="run " id="arm" style="--c:var(--purple);--t:#fff"><div class="stage">
+  <h2>Formula Student rear lower wishbone (design study)</h2>
+  <svg class="fillsvg" aria-hidden="true"></svg><p class="note">The bend is drawn much bigger than life. In simulation the real arm moved 3.3 mm.</p>
+</div></div>
+<section class="p more" id="arm-more" style="--c:var(--purple);--t:#fff">
+  <figure class="main"><button type="button" class="zoom" data-full="media/arm-stress.jpg"><img src="media/arm-stress.jpg" width="1850" height="925" loading="lazy" alt="Stress simulation of the V-shaped aluminium suspension arm, mostly blue and green with small red patches at the two fixed bolt holes"><span>Enlarge</span></button>
+  <figcaption>Safety factor under the biggest load, a pothole at top speed. Blue is above 4, green is 2 to 4. The red rings are where the model is clamped: they get worse as the mesh gets finer, so they come from the simulation set-up rather than the part.</figcaption></figure>
+  <div class="txt">
+    <p>This arm holds the rear wheel of an electric Formula Student car. I sized it by hand, then used generative design in Fusion 360 to take away the metal it didn’t need. It’s a design study, so it hasn’t been machined.</p>
+    <dl class="facts"><div><dt>Goal</dt><dd>Survive a pothole at top speed and weigh under 2 kg</dd></div><div><dt>My part</dt><dd>The lower wishbone, one of five parts split across our team</dd></div></dl>
+    <dl><div><dt>Mass, against a 2 kg budget</dt><dd>1.37 kg</dd></div><div><dt>Pothole load at top speed</dt><dd>5.7 kN</dd></div><div><dt>Lowest safety factor, target 1.5</dt><dd>1.57</dd></div></dl>
+    <p>I checked it against four loads: a crash, braking, cornering and the pothole. The 1.57 is the lowest value from the generative design run, most likely at the clamped bolt holes. The legs read about 3.5 in the plot.</p>
+    <p class="with">Fusion 360, generative design, FEA, hand calculation. 2026.</p>
   </div>
-  <div class="skill-category">
-    <h3>Embedded Systems</h3>
-    <ul class="skill-list">
-      <li>ESP32</li>
-      <li>STM32</li>
-      <li>Sensor integration</li>
-    </ul>
+  <ol class="steps">
+    <li><figure><button type="button" class="zoom" data-full="media/arm-sketch-full.jpg"><img src="media/arm-sketch.jpg" width="975" height="650" loading="lazy" alt="Pencil sketch of the milled aluminium arm with notes"><span>Enlarge</span></button><figcaption>The concept I picked from three, for its stiffness.</figcaption></figure></li>
+    <li class="calc"><figure><button type="button" class="zoom" data-full="media/arm-calc.jpg"><img src="media/arm-calc.jpg" width="1051" height="678" loading="lazy" alt="Handwritten bending calculation giving 168 MPa and a safety factor of 1.64"><span>Enlarge</span></button><figcaption>My first section was far too thin, with a safety factor of 0.48. Making it 15 by 45 mm brought it to 1.64.</figcaption></figure></li>
+    <li><figure><button type="button" class="zoom" data-full="media/arm-start.jpg"><img src="media/arm-start.jpg" width="840" height="549" loading="lazy" alt="CAD starting shape in yellow with a cross beam, green bolt bosses and red keep-clear zones"><span>Enlarge</span></button><figcaption>The starting shape. Green has to stay, red has to stay clear. The software removed the cross beam.</figcaption></figure></li>
+  </ol>
+</section>
+
+<div class="run " id="fusion" style="--c:var(--green);--t:#fff"><div class="stage">
+  <h2><span class="det" data-l="camera">Camera</span> and <span class="det d2" data-l="ultrasonic">ultrasonic</span> sensor fusion for depth estimation</h2>
+  <div class="pair"><figure class="main"><div class="vid"><video src="media/fusion.mp4" poster="media/fusion.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Live tracking output: a box follows Robbie with the AI distance, ultrasonic distance and difference printed above it"></video></div>
+  <figcaption>The box turns red when the camera’s estimate and the ultrasonic reading drift apart. The on-screen label “Radar” is the ultrasonic reading.</figcaption></figure><figure><img src="media/fusion-objects.jpg" width="960" height="540" loading="lazy" alt="YOLO labelling a person, plants and a bottle, each with a raw depth value">
+    <figcaption>Raw depth values, before calibration.</figcaption></figure></div>
+</div></div>
+<section class="p more" id="fusion-more" style="--c:var(--green);--t:#fff">
+  <div class="txt">
+    <p>An ESP32-CAM and an ultrasonic sensor stream live video and distance to a PC running YOLO and MiDaS. I calibrated it using two reference distances I set myself, which turns the vision model’s relative depth into centimetres. It then compares that estimate with the ultrasonic reading to give one combined distance, and flags when the two disagree.</p>
+    <p class="with">Python, OpenCV, PyTorch, ESP32-CAM. 2026.</p>
   </div>
-  <div class="skill-category">
-    <h3>Software</h3>
-    <ul class="skill-list">
-      <li>Fusion 360</li>
-      <li>LTspice</li>
-      <li>Thonny</li>
-    </ul>
+  <dl class="facts"><div><dt>Goal</dt><dd>Turn a camera’s rough sense of depth into real distances</dd></div><div><dt>My part</dt><dd>Hardware build, wiring and integration, plus the two-point distance calibration</dd></div><div><dt>Result</dt><dd>Live tracking at 7 to 8 frames a second, with a colour warning when the two sensors disagree</dd></div></dl>
+</section>
+
+<div class="run " id="handheld" style="--c:var(--yellow);--t:#101010"><div class="stage">
+  <h2>A radar that fits in one hand</h2>
+  <div class="board" aria-hidden="true"><canvas></canvas></div><p class="note">Interactive demo: move your cursor to simulate a tracked target.</p>
+</div></div>
+<section class="p more" id="handheld-more" style="--c:var(--yellow);--t:#101010">
+  <div class="bleed"><img class="fill" src="media/handheld.jpg" loading="lazy" alt="Hand holding a breadboard with an ESP32, an mmWave sensor and a TFT screen showing a radar grid"></div>
+  <div class="txt">
+    <p>An LD2450 mmWave sensor, an ESP32 and a 2.8-inch ILI9341 screen on a single breadboard. It reads the sensor’s UART stream and draws a live radar map as things move in front of it.</p>
+    <dl class="facts"><div><dt>Goal</dt><dd>A radar display that works without a PC</dd></div><div><dt>My part</dt><dd>Hardware build, wiring and integration</dd></div><div><dt>Result</dt><dd>Tracks people up to 6 m away, with position and speed live on its own screen</dd></div></dl>
+    <p class="with">ESP32, MicroPython, UART, SPI. 2026.</p>
   </div>
-  <div class="skill-category">
-    <h3>PC Hardware</h3>
-    <ul class="skill-list">
-      <li>Custom computer builds</li>
-      <li>Desktops, gaming rigs &amp; high-end workstations</li>
-    </ul>
+</section>
+
+
+<div class="run " id="ramp" style="--c:var(--orange);--t:#101010"><div class="stage">
+  <h2>Timing a car with sound</h2>
+  <svg class="fillsvg" aria-hidden="true"></svg>
+</div></div>
+<section class="p more" id="ramp-more" style="--c:var(--orange);--t:#101010">
+  <figure class="wide"><img src="media/car.jpg" width="2000" height="1141" loading="lazy" alt="Small metal gravity car with machined wheels on a cutting mat"></figure>
+  <div class="txt">
+    <p>We designed and built a small car for group coursework. An STM32 releases it from the top of a ramp with an electromagnet and times the run, and we compared that with timing by hand to see how much accuracy the electronics gained.</p>
+    <dl class="facts"><div><dt>Goal</dt><dd>Take human reaction time out of a timing experiment</dd></div><div><dt>My part</dt><dd>I designed the timing sensor: an ultrasonic gate, set off by a 3D-printed flag on the car</dd></div><div><dt>Result</dt><dd>Automatic timing of runs of about 2.2 seconds, compared with timing by hand</dd></div></dl>
+    <p class="with">STM32, ultrasonic sensing, 3D printing, team project. 2025.</p>
   </div>
-  <div class="skill-category">
-    <h3>AI-Assisted Development</h3>
-    <ul class="skill-list">
-      <li>Coding and prototyping</li>
-    </ul>
+  <figure class="rig"><img src="media/rig.jpg" width="1170" height="800" loading="lazy" alt="The car held at the top of the wooden ramp by the electromagnet"><figcaption>Held at the top of the ramp by the electromagnet.</figcaption></figure>
+</section>
+
+
+
+<style>
+.rest{padding:clamp(48px,6vw,100px) 0 0;background:var(--board)}
+.rest h2{font-size:clamp(34px,5vw,80px);padding:0 var(--gut);margin-bottom:clamp(24px,3vw,48px)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles article{background:var(--c);color:var(--t);display:flex;flex-direction:column;gap:14px;padding-bottom:36px}
+.tiles .vid{margin-bottom:8px}.tiles .vid>img,.tiles video{aspect-ratio:1/1;object-fit:cover}
+.tiles h3{font-weight:850;font-stretch:104%;font-size:clamp(22px,1.9vw,32px);line-height:1.05}
+.tiles h3,.tiles p{padding:0 clamp(18px,1.6vw,28px)}.tiles p{font-size:17px}.tiles .with{font-weight:650;margin-top:auto}
+@media(max-width:1100px){.tiles{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tiles{grid-template-columns:1fr}.tiles .vid>img,.tiles video{aspect-ratio:4/3}}
+</style>
+<section class="rest" id="more">
+  <h2>More projects</h2>
+  <div class="tiles">
+  <article id="ultrasonic" style="--c:var(--blue);--t:#fff">
+    <div class="vid"><video src="media/ultrasonic.mp4" poster="media/ultrasonic.jpg" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="The ultrasonic sensor in front of a monitor showing its live sweep"></video></div>
+    <h3>Ultrasonic scanner in a browser</h3>
+    <p>Servos sweep an ultrasonic sensor around the room, and an ESP32 draws what it finds on a live web page.</p>
+    <p class="with">ESP32, MicroPython, WebSockets. 2026.</p>
+  </article>
+  <article id="controller" style="--c:var(--white);--t:#101010">
+    <div class="vid"><video src="media/controller.mp4" poster="media/controller.jpg" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="Playing Minecraft with a hand-wired keypad"></video></div>
+    <h3>Minecraft controller</h3>
+    <p>A controller I wired up. Deadband calibration and an exponential moving average filter take the jitter out of its analogue inputs.</p>
+    <p class="with">C++, Python, signal processing. 2026.</p>
+  </article>
+  <article id="clock" style="--c:var(--red);--t:#fff">
+    <div class="vid"><img src="media/clock.jpg" width="1800" height="1444" loading="lazy" style="object-position:88% 50%" alt="Breadboard alarm clock with coloured wires, two buttons and a blue LCD showing the time"></div>
+    <h3>Digital alarm clock</h3>
+    <p>A microcontroller runs the screen, buttons and buzzer, with several time modes and its own alarm sounds.</p>
+    <p class="with">Embedded systems, displays. 2026.</p>
+  </article>
+  <article id="workstation" style="--c:var(--black);--t:#fff">
+    <div class="vid"><img src="media/pc.jpg" width="1300" height="1318" loading="lazy" alt="Side view of the PC showing the CPU cooler and graphics card"></div>
+    <h3>Compute workstation</h3>
+    <p>A PC I built and benchmarked for CAD and local AI: Ryzen 9 5950X, RTX 3090 and 128 GB of memory.</p>
+    <p class="with">Hardware assembly. 2025.</p>
+  </article>
   </div>
-</div>
+</section>
+</main>
 
-<div class="section-label">
-  <span class="mono">Featured Projects</span>
-  <span class="rule"></span>
-</div>
-
-<div class="grid">
-
-  <!-- PROJECT 1 -->
-  <article class="sheet">
-    <div class="sheet-head">
-      <span class="sheet-id mono">PRJ-01</span>
-      <span class="status"><span class="dot ok"></span>Complete</span>
-    </div>
-    <h2>Wireless Radar-Camera Sensor Fusion</h2>
-    <p class="desc">
-      An ESP32-CAM and ultrasonic radar stream live video and distance
-      data to a PC running YOLO and MiDaS. The system uses the radar as ground truth — auto-calibrating on
-      the fly to convert visual AI depth mapping into real centimeters, dynamically identifying tracking drift.
-    </p>
-    <div class="media-bay">
-      <div class="media-slot">
-        <img src="media/prj01-1.jpg" alt="ESP32-CAM and ultrasonic radar hardware setup for the sensor fusion system">
-      </div>
-      <div class="media-slot">
-        <img src="media/prj01-2.jpg" alt="Live tracking output showing YOLO detection with radar-calibrated distance overlay">
-      </div>
-    </div>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">OpenCV</span>
-      <span class="tag">PyTorch</span>
-      <span class="tag">Sensor Fusion</span>
-    </div>
-    <div class="sheet-foot">
-      <span class="mono" style="color:var(--muted)">2026</span>
-    </div>
-  </article>
-
-  <!-- PROJECT 2 -->
-  <article class="sheet">
-    <div class="sheet-head">
-      <span class="sheet-id mono">PRJ-02</span>
-      <span class="status"><span class="dot ok"></span>Complete</span>
-    </div>
-    <h2>Web-Hosted Ultrasonic Radar</h2>
-    <p class="desc">
-      An interactive radar array built around an ESP32 microcontroller. The system sweeps an HC-SR04 ultrasonic sensor using pan/tilt servo motors to map the physical environment, broadcasting the live geometry data to a custom web interface.
-    </p>
-    <div class="media-bay">
-      <div class="media-slot">
-        <video src="media/prj02-1.mp4" autoplay muted loop playsinline></video>
-      </div>
-      <div class="media-slot">
-        <img src="media/prj02-2.jpg" alt="Live web interface showing the radar sweep data visualized in the browser">
-      </div>
-    </div>
-    <div class="tags">
-      <span class="tag">ESP32</span>
-      <span class="tag">MicroPython</span>
-      <span class="tag">Servo Control</span>
-      <span class="tag">WebSockets</span>
-    </div>
-    <div class="sheet-foot">
-      <span class="mono" style="color:var(--muted)">2026</span>
-    </div>
-  </article>
-
-  <!-- PROJECT 3 — single photo only, so it spans the full media-bay
-       width instead of sitting next to an empty placeholder slot. -->
-  <article class="sheet">
-    <div class="sheet-head">
-      <span class="sheet-id mono">PRJ-03</span>
-      <span class="status"><span class="dot ok"></span>Complete</span>
-    </div>
-    <h2>Embedded Digital Alarm Clock</h2>
-    <p class="desc">
-      A custom-built digital alarm clock programmed directly onto a microcontroller. The hardware features a dedicated screen for displaying multiple time modes, physical buttons for navigating the interface, and custom-programmed audio routines.
-    </p>
-    <div class="media-bay">
-      <div class="media-slot" style="grid-column: 1 / -1; aspect-ratio: 16/9;">
-        <img src="media/prj03-1.jpeg" alt="Breadboard prototype of the embedded digital alarm clock, showing the microcontroller, display, and button wiring">
-      </div>
-    </div>
-    <div class="tags">
-      <span class="tag">Hardware Prototyping</span>
-      <span class="tag">Embedded Systems</span>
-      <span class="tag">Displays</span>
-      <span class="tag">Logic</span>
-    </div>
-    <div class="sheet-foot">
-      <span class="mono" style="color:var(--muted)">2026</span>
-    </div>
-  </article>
-
-  <!-- PROJECT 4 -->
-  <article class="sheet">
-    <div class="sheet-head">
-      <span class="sheet-id mono">PRJ-04</span>
-      <span class="status"><span class="dot ok"></span>Complete</span>
-    </div>
-    <h2>Custom Minecraft Controller</h2>
-    <p class="desc">
-      A custom hardware game controller bridging an edge microcontroller and a host PC. C++ firmware handles high-frequency analog polling, while a Python script translates telemetry into direct game inputs. The system implements deadband calibration and exponential moving average (EMA) low-pass filtering to eliminate sensor jitter and cursor drift.
-    </p>
-    <div class="media-bay">
-      <div class="media-slot" style="grid-column: 1 / -1; aspect-ratio: 16/9;">
-        <video src="media/prj04-1.mp4" autoplay muted loop playsinline></video>
-      </div>
-    </div>
-    <div class="tags">
-      <span class="tag">C++ & Python</span>
-      <span class="tag">Signal Processing</span>
-      <span class="tag">Hardware Integration</span>
-    </div>
-    <div class="sheet-foot">
-      <span class="mono" style="color:var(--muted)">2026</span>
-    </div>
-  </article>
-
-  <!-- PROJECT 5 -->
-  <article class="sheet">
-    <div class="sheet-head">
-      <span class="sheet-id mono">PRJ-05</span>
-      <span class="status"><span class="dot ok"></span>Complete</span>
-    </div>
-    <h2>High-Performance Compute Workstation</h2>
-    <p class="desc">
-      Sourced, assembled, and benchmarked a custom PC designed to handle heavy mechatronics workloads, CAD rendering in Fusion 360, and local AI model inference. Built around an AMD Ryzen 9 5950X, NVIDIA RTX 3090, and 128GB of RAM.
-    </p>
-    <div class="media-bay">
-      <div class="media-slot">
-        <img src="media/prj05-1.jpeg" alt="Desk setup with the custom-built workstation running under the monitor">
-      </div>
-      <div class="media-slot">
-        <img src="media/prj05-2.jpeg" alt="Internal build photo of the workstation case, showing component layout and cable routing">
-      </div>
-    </div>
-    <div class="tags">
-      <span class="tag">System Integration</span>
-      <span class="tag">Ryzen 9 5950X</span>
-      <span class="tag">RTX 3090</span>
-      <span class="tag">128GB RAM</span>
-    </div>
-    <div class="sheet-foot">
-      <span class="mono" style="color:var(--muted)">2025</span>
-    </div>
-  </article>
-
-  <!-- PROJECT 6 -->
-  <article class="sheet">
-    <div class="sheet-head">
-      <span class="sheet-id mono">PRJ-06</span>
-      <span class="status"><span class="dot ok"></span>Complete</span>
-    </div>
-    <h2>Electromagnet-Release Ramp Timer</h2>
-    <p class="desc">
-      Group coursework project: designed, built, and assembled a small
-      car, then used an STM32 board to trigger an electromagnet release
-      at the top of a ramp, precisely timing its descent. Results were
-      benchmarked against a hand-timed equivalent to quantify the
-      accuracy gained from electronic triggering and timing over manual
-      methods.
-    </p>
-    <div class="media-bay">
-      <div class="media-slot">
-        <img src="media/prj06-1.jpeg" alt="The car and ramp setup for the electromagnet-release timing rig">
-      </div>
-      <div class="media-slot">
-        <img src="media/prj06-2.PNG" alt="STM32 board and electromagnet release mechanism close-up">
-      </div>
-    </div>
-    <div class="tags">
-      <span class="tag">STM32</span>
-      <span class="tag">Timing & Measurement</span>
-      <span class="tag">Team Project</span>
-    </div>
-    <div class="sheet-foot">
-      <span class="mono" style="color:var(--muted)">2025</span>
-    </div>
-  </article>
-
-  <!-- PROJECT 7 — new: hand-held mmWave radar tracker. Single photo,
-       so the media-bay spans full width like PRJ-03. -->
-  <article class="sheet">
-    <div class="sheet-head">
-      <span class="sheet-id mono">PRJ-07</span>
-      <span class="status"><span class="dot ok"></span>Complete</span>
-    </div>
-    <h2>Hand-Held mmWave Radar Tracker</h2>
-    <p class="desc">
-      A standalone, hand-held tracking device built around an ESP32, an
-      LD2450 mmWave radar sensor, and a 2.8-inch ILI9341 TFT display.
-      Parses the radar's UART data stream and plots a live radar map
-      directly on the screen, tracking a target's position and speed
-      in real time with no PC required.
-    </p>
-    <div class="media-bay">
-      <div class="media-slot" style="grid-column: 1 / -1; aspect-ratio: 16/9;">
-        <img src="media/prj07-1.jpeg" alt="Hand-held mmWave radar tracker, showing the ESP32, LD2450 sensor, and ILI9341 display displaying a live radar map">
-      </div>
-    </div>
-    <div class="tags">
-      <span class="tag">ESP32</span>
-      <span class="tag">LD2450</span>
-      <span class="tag">MicroPython</span>
-      <span class="tag">UART/SPI</span>
-    </div>
-    <div class="sheet-foot">
-      <span class="mono" style="color:var(--muted)">2026</span>
-    </div>
-  </article>
-
-</div>
-
-<div class="section-label">
-  <span class="mono">Experience & Education</span>
-  <span class="rule"></span>
-</div>
-
-<div class="timeline">
-  <div class="timeline-item">
-    <div class="time-date">July 2026</div>
-    <h3>AI & Robotics Summer Exchange</h3>
-    <h4>Huazhong University of Science and Technology (Wuhan, China)</h4>
-    <p>Completed an intensive two-week robotics program. Worked in groups to disassemble and reassemble industrial robotic arms, then programmed and automated them to pick up blocks with a gripper and place them down in sequence, replicating a small-scale production line. Delivered technical lab presentations in an international academic setting.</p>
+<style>
+.about{padding:clamp(56px,7vw,120px) var(--gut);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,6vw,100px) var(--gap)}
+.about h2{font-size:clamp(30px,3.6vw,60px)}
+.about h3{font-weight:800;font-stretch:106%;font-size:clamp(20px,1.7vw,28px);line-height:1.1;margin-bottom:8px}
+.about h2{grid-column:1/-1;margin-bottom:calc(-1*clamp(20px,3vw,56px))}
+.skills{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px var(--gap);align-content:start}
+.edu{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.edu article{border-top:6px solid var(--ink);padding-top:18px}
+.edu .when{font-weight:650;margin-bottom:10px}
+.end{position:relative;overflow:hidden;background:var(--yellow);padding:clamp(170px,19vw,330px) var(--gut) 32px}
+.end .mail{display:inline-block;font:850 clamp(20px,4.7vw,80px)/1.1 Anybody,sans-serif;font-stretch:96%;letter-spacing:-.025em;text-decoration-thickness:.07em}
+.end p{margin-bottom:12px}
+.end footer{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(40px,5vw,80px)}
+.end footer a{padding:8px 0}.end footer span{padding:8px 0;margin-right:auto}
+@media(max-width:480px){.about h3{font-size:18px}}
+@media(max-width:1000px){.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.edu{grid-template-columns:1fr}}
+</style>
+<nav class="rail" aria-label="Jump to a project"><a href="#arm" style="--w:#8a52dd"><span>Race car suspension arm</span></a><a href="#fusion" style="--w:#17a866"><span>Camera and ultrasonic fusion</span></a><a href="#handheld" style="--w:#ffca1a"><span>Hand-held mmWave tracker</span></a><a href="#ramp" style="--w:#ff6b14"><span>Electromagnet ramp timer</span></a><a href="#more" style="--w:#ffffff"><span>More projects</span></a></nav>
+<dialog class="big" aria-label="Enlarged image"><div><p></p><button type="button">Close</button></div><figure tabindex="0"><img alt=""></figure></dialog>
+<section class="about">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Embedded</h3><p>ESP32, STM32, sensor integration</p></div>
+    <div><h3>Programming</h3><p>Python, MicroPython. Tools: Thonny</p></div>
+    <div><h3>Design and simulation</h3><p>Fusion 360, LTspice</p></div>
+    <div><h3>PC hardware</h3><p>Custom desktops, gaming rigs and high-end workstations</p></div>
+    <div><h3>AI-assisted coding</h3><p>I use AI to help write the code. The hardware, wiring and testing are my own work.</p></div>
   </div>
-  <div class="timeline-item">
-    <div class="time-date">Expected 2028</div>
-    <h3>BEng Electrical and Mechanical Engineering</h3>
-    <h4>University of Edinburgh</h4>
-    <p>Currently in my third year. Coursework focuses on mechatronics, control systems, and embedded programming.</p>
+  <div class="edu">
+    <article><p class="when">2028 (expected)</p><h3>BEng Electrical and Mechanical Engineering, University of Edinburgh</h3><p>Now in third year, with coursework in mechatronics, control systems and embedded programming.</p></article>
+    <article><p class="when">July 2026</p><h3>AI and Robotics Summer Exchange, Huazhong University of Science and Technology, Wuhan</h3><p>Two-week robotics summer school. In groups, we took industrial robotic arms apart, rebuilt them, then programmed them to pick up blocks and place them in sequence like a small production line. I also gave technical lab presentations.</p></article>
   </div>
-</div>
+</section>
 
-<footer>
-  Designed and built by Robbie Thomson. Hosted on GitHub Pages.
-</footer>
+<section class="end" id="contact">
+  <svg class="wires" id="endWires" aria-hidden="true"></svg>
+  <p>Have a summer 2027 placement in mechatronics, embedded systems or hardware?</p>
+  <a class="mail" href="mailto:robbe.thomson@gmail.com">robbe.thomson@gmail.com</a>
+  <footer><span>Robbie Thomson, Edinburgh</span><a href="https://github.com/robbie1172">GitHub</a><a href="https://www.linkedin.com/in/robert-thomson-20521623a">LinkedIn</a><a href="#top">Back to top</a></footer>
+</section>
 
+<script>
+{
+const NS='http://www.w3.org/2000/svg', still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL=['#7a3fd0','#0a8a55','#ffca1a','#ff6b14','#1c45d6','#ffffff','#cf1c28','#1b1b1b'];
+const N=26;
+const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+
+/* A loom is a set of jumper wires in one svg. Each wire rests on a curve;
+   touching it displaces points, and the wave runs along it and dies out. */
+function loom(svg,ends){
+  let ws=[],w=12,raf=0,last=null;
+  const host=svg.parentElement;
+  function plug(g,e,s){ // Dupont housing with a metal pin
+    const p=el(g,'g',{transform:`translate(${e.x} ${e.y}) rotate(${e.r}) scale(${s})`});
+    el(p,'rect',{x:-2.5,y:0,width:5,height:13,fill:'#c9c9c9'});
+    el(p,'rect',{x:-9,y:11,width:18,height:38,rx:1.5,fill:'#1a1a1a'});
+    el(p,'rect',{x:-9,y:11,width:4,height:38,fill:'#4a4a4a'});
+    el(p,'rect',{x:-2.5,y:20,width:6,height:12,fill:'#000'});
+  }
+  function build(){
+    svg.replaceChildren();
+    const b=svg.getBoundingClientRect(), E=ends(b); w=E.w; ws=[];
+    const sh=el(svg,'g',{fill:'none',stroke:'#000','stroke-opacity':.16,'stroke-width':w,transform:`translate(${w*.55} ${w*.8})`});
+    E.list.forEach((d,i)=>{
+      const g=el(svg,'g',{}), s=w/13, P=[];
+      const cub=(A,B,C,D,t)=>{const u=1-t,f=k=>u*u*u*A[k]+3*u*u*t*B[k]+3*u*t*t*C[k]+t*t*t*D[k];return{x:f('x'),y:f('y'),dx:0,dy:0,vx:0,vy:0}};
+      for(let k=0;k<N;k++){const t=k/(N-1);
+        P.push(!d.m?cub(d.a,d.c,d.d,d.b,t):t<.6?cub(d.a,d.c,d.d,d.m,t/.6):cub(d.m,d.e,d.f,d.b,(t-.6)/.4))}
+      const c=COL[i], line=(col,wd,o)=>el(g,'path',{fill:'none',stroke:col,'stroke-width':wd,...o});
+      const W={P,g,paths:[el(sh,'path',{}),line(i==5?'#8d8d8d':i==7?'#000':`color-mix(in srgb,${c},#000 38%)`,w),line(c,w*.74,{transform:`translate(${-w*.05} ${-w*.05})`}),line('#fff',w*.13,{'stroke-opacity':i==5?0:.5,transform:`translate(${-w*.2} ${-w*.2})`})]};
+      if(d.pa)plug(g,d.pa,s); if(d.pb)plug(g,d.pb,s);
+      ws.push(W);
+    });
+    if(E.after)E.after(svg,el);
+    draw();
+  }
+  function draw(){
+    for(const W of ws){const q=W.P.map(p=>[p.x+p.dx,p.y+p.dy]);let s='M'+q[0];
+      for(let i=0;i<N-1;i++){const a=q[i-1]||q[i],b=q[i],c=q[i+1],d=q[i+2]||c;
+        s+=`C${(b[0]+(c[0]-a[0])/6).toFixed(1)} ${(b[1]+(c[1]-a[1])/6).toFixed(1)} ${(c[0]-(d[0]-b[0])/6).toFixed(1)} ${(c[1]-(d[1]-b[1])/6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`}
+      for(const p of W.paths)p.setAttribute('d',s)}
+  }
+  function step(){
+    let e=0;
+    for(let n=0;n<2;n++)for(const {P} of ws){
+      for(let i=1;i<N-1;i++){const p=P[i],a=P[i-1],b=P[i+1];
+        p.vx=(p.vx+.24*(a.dx+b.dx-2*p.dx)-.012*p.dx)*.965;p.vy=(p.vy+.24*(a.dy+b.dy-2*p.dy)-.012*p.dy)*.965}
+      for(let i=1;i<N-1;i++){const p=P[i];p.dx+=p.vx;p.dy+=p.vy;e=Math.max(e,Math.abs(p.dx)+Math.abs(p.dy)+Math.abs(p.vx)+Math.abs(p.vy))}}
+    draw();raf=e>.15?requestAnimationFrame(step):0;
+  }
+  const wake=()=>{if(!raf&&!still)raf=requestAnimationFrame(step)};
+  const pluck=(i,f=9)=>{if(still)return;const W=ws[i];if(!W)return;W.P.forEach((p,k)=>{const h=Math.sin(Math.PI*k/(N-1));p.vx+=f*.5*h*h;p.vy-=f*.7*h*h});wake()};
+  if(!still)host.addEventListener('pointermove',ev=>{
+    const b=svg.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;
+    if(last){const mx=Math.max(-14,Math.min(14,x-last.x)),my=Math.max(-14,Math.min(14,y-last.y));let hit=0;
+      for(const {P} of ws)for(let i=1;i<N-1;i++){const p=P[i],r=Math.hypot(p.x+p.dx-x,p.y+p.dy-y);
+        if(r<38){const f=(1-r/38)*.42;p.vx+=mx*f;p.vy+=my*f;hit=1}}
+      if(hit)wake()}
+    last={x,y}},{passive:true});
+  host.addEventListener('pointerleave',()=>last=null);
+  let pw=0,ph=0;
+  const ro=new ResizeObserver(()=>{const b=svg.getBoundingClientRect();if(b.width!==pw||Math.abs(b.height-ph)>1){pw=b.width;ph=b.height;build()}});
+  ro.observe(svg);
+  document.fonts?.ready.then(build);
+  return{pluck};
+}
+
+/* Hero: each letter of Thomson, plus the R, is wired to one project. */
+function wire(root){
+const L=[...root.querySelectorAll('h1 .t i'),root.querySelector('h1 .r i')], A=[...root.querySelectorAll('.pins a')];
+const AT=[.5,.2,.5,.5,.5,.5,.2,.2];      // where on each letter the pin goes in
+const FROM=[7,3,4,5,6,2,1,0];           // project i is wired from this letter
+const hero=loom(root.querySelector('.wires'),b=>{
+  const w=Math.max(8,Math.min(17,b.width*.0112)), s=w/13;
+  return{w,list:A.map((a,i)=>{
+    const j=FROM[i],r=L[j].getBoundingClientRect(),q=a.getBoundingClientRect();
+    const y=L[j].parentElement.querySelector('b').getBoundingClientRect().bottom-b.top-5*s, x=r.left-b.left+r.width*AT[j];
+    const X=q.left-b.left+14, Y=q.top-b.top+q.height/2, a0={x,y:y+46*s}, b0={x:X-46*s,y:Y};
+    if(x<X)return{a:a0,b:b0,c:{x,y:a0.y+(Y-a0.y)*.85},d:{x:x+(b0.x-x)*.25,y:Y},pa:{x,y,r:0},pb:{x:X,y:Y,r:90}};
+    // letters right of the list: run left above it, then drop and hook in
+    const top=A[0].getBoundingClientRect().top-b.top, n=i?i-1:0, lane=a0.y+(top-a0.y)*(1.05-n*.27), mx=b0.x-w*(1.6+n*2.1), my=(Math.max(lane,top)+Y)/2;
+    return{a:a0,b:b0,c:{x,y:lane},d:{x:mx,y:lane},m:{x:mx,y:my},e:{x:mx,y:Y},f:{x:mx+w,y:Y},
+      pa:{x,y,r:0},pb:{x:X,y:Y,r:90}}
+  })};
+});
+A.forEach((a,i)=>{a.addEventListener('pointerenter',()=>hero.pluck(i));a.addEventListener('focus',()=>hero.pluck(i))});
+}
+wire(document.querySelector('.hero'));
+
+/* Contact: all the wires end in one connector above the email address. */
+const mail=document.querySelector('.end p');
+const end=loom(document.getElementById('endWires'),b=>{
+  const w=Math.max(9,Math.min(19,b.width*.0125)),p=w*1.75,q=mail.getBoundingClientRect(),x0=q.left-b.left+p*.8,y=q.top-b.top-w*5.2;
+  return{w,list:COL.map((c,i)=>{const X=x0+i*p,T=b.width*(.2+.108*((i*3+2)%8));
+    return{a:{x:T,y:-w},b:{x:X,y},c:{x:T,y:y*.75},d:{x:X,y:y*.3}}}),
+  after(svg,el){el(svg,'rect',{x:x0-p*.75,y:y-w*.2,width:p*8.5,height:w*2.9,fill:'#101010'});
+    for(let i=0;i<8;i++){el(svg,'rect',{x:x0+i*p-w*.3,y:y+w*.7,width:w*.6,height:w*1.1,fill:'#5a5a5a'});el(svg,'rect',{x:x0+i*p-w*.17,y:y+w*2.7,width:w*.34,height:w*1.1,fill:'#b5b5b5'})}}};
+});
+document.querySelector('.mail').addEventListener('pointerenter',()=>{for(let i=0;i<8;i++)end.pluck(i,6)});
+
+/* Videos play only while on screen, and each has its own pause button. */
+const io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{
+  if(on&&!v.dataset.off)v.play().catch(()=>{});else v.pause()}),{threshold:.25});
+document.querySelectorAll('video').forEach(v=>{
+  const b=document.createElement('button');b.type='button';v.after(b);
+  const say=()=>b.textContent=v.paused?'Play':'Pause';say();
+  v.addEventListener('play',say);v.addEventListener('pause',say);
+  if(still)v.dataset.off=1;
+  b.addEventListener('click',()=>{if(v.paused){delete v.dataset.off;v.play().catch(()=>{})}else{v.dataset.off=1;v.pause()}});
+  io.observe(v);
+});
+
+/* ---------- Scenes: each gets p, 0 to 1, for how far you have scrolled through it ---------- */
+const $=(q,r=document)=>r.querySelector(q), clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=t=>t*t*(3-2*t);
+const canvas=cv=>{const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return[c,w,h]};
+const S={};
+
+/* Detection boxes close in on their own words and are locked before the section fills the screen. */
+S.fusion=(st,p,top)=>{const q=still?1:clamp((innerHeight*.8-top)/(innerHeight*.55));st.querySelectorAll('.det').forEach((e,i)=>{const k=1-ease(clamp(q*1.25-i*.25));
+  e.style.setProperty('--gap',(k*.55).toFixed(3)+'em');e.style.setProperty('--box',k<.02?'#2bff4f':'#ff5a4d');e.style.setProperty('--see',clamp((1-k)*3))})};
+
+/* The hand calculation: a beam fixed at one end, pushed up by the pothole at the other. */
+S.arm=(st,p)=>{const g=$('svg',st),W=g.clientWidth,H=g.clientHeight,x0=W*.07,L=W*.76,y0=H*.74,t=Math.max(24,Math.min(H*.075,W*.07)),D=Math.min(H*.18,W*.2)*ease(clamp(p/.75)),n=48,load=clamp(p/.75);
+  const y=x=>y0-D*x*x*(3*L-x)/(2*L**3);let o='';
+  for(let k=0;k<7;k++)o+=`<path d="M${x0} ${y0-t*2.4+k*t*.6}l${-t*.7} ${t*.6}" stroke="#fff" stroke-width="3"/>`;
+  o+=`<path d="M${x0} ${y0-t*2.6}V${y0+t*2.1}" stroke="#fff" stroke-width="7"/>`;
+  for(let k=0;k<n;k++){const a=L*k/n,b=L*(k+1)/n+.6,m=load*(1-k/n),c=m>.62?'#8fc21f':m>.3?'#2f7fe0':m>.08?'#2350e6':'#d5d8de';
+    o+=`<path d="M${x0+a} ${y(a)-t/2}L${x0+b} ${y(b)-t/2}V${y(b)+t/2}L${x0+a} ${y(a)+t/2}Z" fill="${c}"/>`}
+  const e=y(L),X=x0+L;o+=`<circle cx="${X}" cy="${e}" r="${t*.95}" fill="#d5d8de"/><circle cx="${X}" cy="${e}" r="${t*.36}" fill="#5a2a9c"/>`;
+  const a=e+t*1.25,l=t*(.8+1.5*load);o+=`<path d="M${X} ${a}l${t*.5} ${t*.7}h${-t*.32}v${l}h${-t*.36}v${-l}h${-t*.32}Z" fill="#ffca1a"/><text x="${X-t*.8}" y="${a+t*1.5}" text-anchor="end" fill="#fff" font-family="Anybody,sans-serif" font-weight="800" font-size="${Math.max(18,W*.022)}">${Math.round(5672*load).toLocaleString('en-GB')} N</text>`;
+  g.innerHTML=o};
+
+/* The hand-held screen tracks the pointer; with no pointer the target walks by itself. */
+let aim=null,was=null,speed=0;
+S.handheld=(st,p)=>{const cv=$('canvas',st),[c,w,h]=canvas(cv),ox=w/2,oy=h*.95,R=h*.88,G='#5dff6a';
+  c.strokeStyle=G;c.lineWidth=Math.max(1,w/380);for(let i=1;i<=4;i++){c.beginPath();c.arc(ox,oy,R*i/4,Math.PI*1.17,Math.PI*1.83);c.stroke()}
+  for(let i=0;i<=4;i++){const a=Math.PI*(1.17+.165*i);c.beginPath();c.moveTo(ox,oy);c.lineTo(ox+R*Math.cos(a),oy+R*Math.sin(a));c.stroke()}
+  let x,y;if(aim){const b=cv.getBoundingClientRect();x=aim.x-b.left;y=aim.y-b.top}else{x=ox+Math.sin(p*7)*w*.26;y=h*(.62-.3*Math.cos(p*5))}
+  const a=clamp(Math.atan2(y-oy,x-ox)+Math.PI*2,Math.PI*1.17,Math.PI*1.83),r=clamp(Math.hypot(x-ox,y-oy),R*.08,R);x=ox+r*Math.cos(a);y=oy+r*Math.sin(a);
+  const mx=(x-ox)/R*6,my=(oy-y)/R*6,now=performance.now();if(was&&now-was.t>30){const v=Math.hypot(mx-was.x,my-was.y)/(now-was.t)*1000;speed+=(Math.min(v,9)-speed)*.35;was={x:mx,y:my,t:now}}else if(!was)was={x:mx,y:my,t:now};
+  if(speed>.05&&!still)setTimeout(ask,60);else speed=0;
+  c.fillStyle='#ff3b30';c.beginPath();c.arc(x,y,w*.022,0,7);c.fill();c.strokeStyle='#ff3b30';c.beginPath();c.arc(x,y,w*.042,0,7);c.stroke();
+  c.fillStyle='#fff';c.font=`700 ${Math.max(13,w*.036)}px "Hanken Grotesk",sans-serif`;c.textAlign='left';c.fillText(`x ${mx.toFixed(1)} m`,w*.03,h*.09);c.fillText(`y ${my.toFixed(1)} m`,w*.03,h*.17);c.textAlign='right';c.fillText(`${speed.toFixed(1)} m/s`,w*.97,h*.09)};
+
+/* The magnet lets go and the car runs down the ramp. */
+S.ramp=(st,p)=>{const g=$('svg',st),W=g.clientWidth,H=g.clientHeight,yb=H*.9,ya=yb-Math.min(H*.34,W*.32),an=Math.atan2(yb-ya,W),dg=an*180/Math.PI,u=Math.min(W*(W>H?.2:.26),H*.3)/100,go=p>.12,k=clamp((p-.12)/.76)**2,len=Math.hypot(W,yb-ya),s0=Math.max(len*.12,132*u),s=s0+k*(len*1.02-s0),w=s/(17*u)*57.3;
+  const wh=x=>`<g transform="translate(${x} -17) rotate(${w})"><circle r="17"/><circle r="12.5" fill="#c9ccd1"/>${[0,60,120,180,240,300].map(a=>`<circle r="2.7" cx="${8*Math.cos(a/57.3)}" cy="${8*Math.sin(a/57.3)}"/>`).join('')}<circle r="2.6"/></g>`;
+  const m=s0-64*u;
+  g.innerHTML=`<path d="M0 ${ya}L${W} ${yb}V${H}H0Z" fill="#101010"/><g transform="translate(0 ${ya}) rotate(${dg})">
+   ${[s0/len,.8].map(q=>`<g transform="translate(${len*q+66*u} 0) scale(${u})"><path d="M0 0V-66" stroke="#101010" stroke-width="3"/><rect x="-19" y="-84" width="38" height="20" fill="#1c45d6"/><circle cx="-9" cy="-74" r="7.5" fill="#dfe1e5"/><circle cx="9" cy="-74" r="7.5" fill="#dfe1e5"/><circle cx="-9" cy="-74" r="4" fill="${(q<.5?s>s0+30*u:s>len*.8+80*u)?'#ffca1a':'#101010'}"/><circle cx="9" cy="-74" r="4" fill="${(q<.5?s>s0+30*u:s>len*.8+80*u)?'#ffca1a':'#101010'}"/></g>`).join('')}
+   <g transform="translate(${m} 0) scale(${u})"><path d="M-60 0V-40H-14V0Z"/><rect x="-14" y="-33" width="13" height="22" fill="${go?'#8d9096':'#fff'}"/><path d="M-60 -34C-80 -60 -110 -50 -140 -90" fill="none" stroke="#cf1c28" stroke-width="5"/><path d="M-60 -24C-90 -44 -110 -36 -150 -66" fill="none" stroke="#101010" stroke-width="5"/></g>
+   <g transform="translate(${s} 0) scale(${u})"><path d="M-62 -20H48L56 -26V-14H-62Z" fill="#dfe1e5"/><path d="M-60 -38L-6 -34V-20H-62Z" fill="#aeb2b9"/><path d="M-20 -30V-64H4V-50H-16V-30Z" fill="#1c45d6"/><path d="M50 -40L62 -8H54L44 -36Z" fill="#eceef0"/>${wh(-42)}${wh(32)}</g></g>`};
+
+/* ---------- Scroll: drive the scenes, and turn the title parts ---------- */
+const runs=[...document.querySelectorAll('.run')], links=[...document.querySelectorAll('.rail a')], rail=$('.rail'), root=document.documentElement;
+let tick=0;
+function paint(){tick=0;const y=scrollY,V=innerHeight;
+  root.style.setProperty('--turn',still?0:(y*.14).toFixed(1));
+  let cur=-1;runs.forEach((r,i)=>{const b=r.getBoundingClientRect(),m=r.nextElementSibling.getBoundingClientRect();if(b.top<V*.5&&m.bottom>V*.5)cur=i;
+    if(b.top<V&&b.bottom>0){const room=b.height-V;S[r.id](r.firstElementChild,still?.8:clamp((V*.35-b.top)/(room+V*.35)),b.top)}});
+  const m=$('#more').getBoundingClientRect();if(m.top<V*.5&&m.bottom>V*.5)cur=runs.length;
+  rail.classList.toggle('on',cur>=0);links.forEach((a,i)=>i===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+const ask=()=>{if(!tick)tick=requestAnimationFrame(paint)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.fonts?.ready.then(ask);ask();
+$('#handheld .stage').addEventListener('pointermove',e=>{aim={x:e.clientX,y:e.clientY};ask()},{passive:true});
+$('#handheld .stage').addEventListener('pointerleave',()=>{aim=null;ask()});
+
+/* Enlarge an image. Click the big image to go closer, then scroll around it. */
+const big=$('.big'),pic=$('img',big);
+document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{const im=$('img',b);pic.src=b.dataset.full;pic.alt=im.alt;$('p',big).textContent=b.parentElement.querySelector('figcaption').textContent;big.classList.remove('full');big.showModal()}));
+pic.addEventListener('click',e=>{const x=e.offsetX/pic.clientWidth,y=e.offsetY/pic.clientHeight,f=pic.parentElement;if(big.classList.toggle('full')){f.scrollLeft=x*pic.clientWidth-f.clientWidth/2;f.scrollTop=y*pic.clientHeight-f.clientHeight/2}});
+$('button',big).addEventListener('click',()=>big.close());
+
+/* Paste each project's GitHub address between the quotes and its link appears. Empty ones show nothing. */
+const REPOS={arm:'',fusion:'',handheld:'',ramp:'',ultrasonic:'',controller:'',clock:''};
+for(const id in REPOS)if(REPOS[id]){const w=$(`#${id}-more .with, #${id} .with`),a=document.createElement('a');a.href=REPOS[id];a.textContent='View the project on GitHub';w.append(' ',a)}
+}
+</script>
 </body>
 </html>
