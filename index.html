@@ -85,7 +85,7 @@ h1 b{display:inline-block;width:0;height:0}
 
 #fusion-more .txt{grid-column:1/8}#fusion-more .facts{grid-column:8/-1}
 #arm-more .main{grid-column:1/9}#arm-more .main img{aspect-ratio:2/1;object-fit:cover;object-position:0 50%}#arm-more .txt{grid-column:9/-1}
-#arm-more .steps{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+#arm-more .steps{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 #arm-more .steps img{aspect-ratio:3/2;object-fit:cover;background:#fff}#arm-more .calc img{object-fit:contain}
 @media(max-width:1000px){#arm-more .steps{grid-template-columns:1fr 1fr}}@media(max-width:480px){#arm-more .steps{grid-template-columns:1fr}}
 #handheld-more .bleed{grid-column:1/7;margin-left:calc(-1*var(--gut))}#handheld-more .txt{grid-column:7/-1;align-self:center}
@@ -149,6 +149,7 @@ dt{font-size:15px}dd{margin:0;font:800 clamp(25px,2.7vw,46px)/1 Anybody,sans-ser
     <p class="with">Fusion 360, generative design, FEA, hand calculation. 2026.</p>
   </div>
   <ol class="steps">
+    <li><figure><button type="button" class="zoom" data-full="media/arm-assembly.jpg"><img src="media/arm-assembly.jpg" width="833" height="639" loading="lazy" alt="Render of the full suspension corner with two wishbones, knuckle, hub and chassis tubes"><span>Enlarge</span></button><figcaption>Where it fits: the team’s full corner, with the arms in their starting shape. The other parts are my teammates’ work.</figcaption></figure></li>
     <li><figure><button type="button" class="zoom" data-full="media/arm-sketch-full.jpg"><img src="media/arm-sketch.jpg" width="975" height="650" loading="lazy" alt="Pencil sketch of the milled aluminium arm with notes"><span>Enlarge</span></button><figcaption>The concept I picked from three, for its stiffness.</figcaption></figure></li>
     <li class="calc"><figure><button type="button" class="zoom" data-full="media/arm-calc.jpg"><img src="media/arm-calc.jpg" width="1051" height="678" loading="lazy" alt="Handwritten bending calculation giving 168 MPa and a safety factor of 1.64"><span>Enlarge</span></button><figcaption>My first section was far too thin, with a safety factor of 0.48. Making it 15 by 45 mm brought it to 1.64.</figcaption></figure></li>
     <li><figure><button type="button" class="zoom" data-full="media/arm-start.jpg"><img src="media/arm-start.jpg" width="840" height="549" loading="lazy" alt="CAD starting shape in yellow with a cross beam, green bolt bosses and red keep-clear zones"><span>Enlarge</span></button><figcaption>The starting shape. Green has to stay, red has to stay clear. The software removed the cross beam.</figcaption></figure></li>
